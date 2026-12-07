@@ -39,7 +39,7 @@ export function AppointmentPage() {
     useGetAvailableHours(selectedDateString);
 
   return (
-    <div className="container mx-auto flex min-h-screen flex-col">
+    <div className="container mx-auto flex min-h-screen flex-col px-6">
       <Header />
 
       <main className="mx-auto mb-12 w-full max-w-6xl flex-1 pt-8">
@@ -52,10 +52,11 @@ export function AppointmentPage() {
         </div>
 
         <form onSubmit={form.handleSubmit(onSubmit)}>
-          <div className="grid w-full gap-6 pt-6">
-            {/* CARD CALENDÁRIO */}
-            <div className="flex flex-col gap-5 md:flex-row">
-              <DateSelectorCard form={form} selectedDate={selectedDate} />
+          <div className="grid h-full w-full gap-6 pt-6">
+            <div className="flex h-full flex-col gap-5 md:flex-row">
+              <div className="w-full">
+                <DateSelectorCard form={form} selectedDate={selectedDate} />
+              </div>
 
               <HourSelectorCard
                 form={form}

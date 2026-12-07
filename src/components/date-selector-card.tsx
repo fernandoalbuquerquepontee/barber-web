@@ -22,17 +22,17 @@ export function DateSelectorCard({
   selectedDate,
 }: DateSelectorCardProps) {
   return (
-    <Card className="w-full">
+    <Card className="flex h-full w-full flex-col justify-between">
       <CardHeader>
         <CardTitle>Selecione a data</CardTitle>
         <CardDescription>Dias disponíveis para atendimento.</CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="h-full">
         <Controller
           control={form.control}
           name="date"
           render={({ field, fieldState }) => (
-            <div className="w-full h-full">
+            <div className="h-full w-full">
               <Calendar
                 mode="single"
                 selected={selectedDate}
