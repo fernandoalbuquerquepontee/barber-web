@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { format } from "date-fns";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import z from "zod";
 
 import { useCreateAppointment } from "@/api/hooks/appointments";
@@ -31,6 +31,16 @@ export const useCreateAppointmentForm = ({
     },
   });
 
+  const selectedDateString = useWatch({
+    control: form.control,
+    name: "date",
+  });
+
+  const selectedHour = useWatch({
+    control: form.control,
+    name: "hour",
+  });
+
   async function onSubmit(data: z.infer<typeof createAppointmentSchema>) {
     if (!session?.user?.id) {
       console.error("Usuário não está logado!");
@@ -48,5 +58,11 @@ export const useCreateAppointmentForm = ({
     }
   }
 
-  return { form, onSubmit, createAppointmentIsLoading };
+  return {
+    form,
+    onSubmit,
+    createAppointmentIsLoading,
+    selectedDateString,
+    selectedHour,
+  };
 };

@@ -1,7 +1,6 @@
 import { parseISO } from "date-fns";
 import { CheckCircle2 } from "lucide-react";
 import { useState } from "react";
-import { useWatch } from "react-hook-form";
 
 import { useGetAvailableHours } from "@/api/hooks/appointments";
 import { DateSelectorCard } from "@/components/date-selector-card";
@@ -22,21 +21,16 @@ import { useCreateAppointmentForm } from "@/forms/hooks/appointment";
 
 export function AppointmentPage() {
   const [isSuccessDialogOpen, setIsSuccessDialogOpen] = useState(false);
-  const { form, onSubmit, createAppointmentIsLoading } =
-    useCreateAppointmentForm({
-      onSuccess: () => {
-        setIsSuccessDialogOpen(true);
-      },
-    });
-
-  const selectedDateString = useWatch({
-    control: form.control,
-    name: "date",
-  });
-
-  const selectedHour = useWatch({
-    control: form.control,
-    name: "hour",
+  const {
+    form,
+    onSubmit,
+    createAppointmentIsLoading,
+    selectedDateString,
+    selectedHour,
+  } = useCreateAppointmentForm({
+    onSuccess: () => {
+      setIsSuccessDialogOpen(true);
+    },
   });
 
   const selectedDate = parseISO(selectedDateString);
@@ -72,7 +66,10 @@ export function AppointmentPage() {
             </div>
             {/* FINALIZE SUA RESERVA */}
             {!!selectedDateString && !!selectedHour && (
-              <FinalizeReservationCard form={form} createAppointmentIsLoading={createAppointmentIsLoading} />
+              <FinalizeReservationCard
+                form={form}
+                createAppointmentIsLoading={createAppointmentIsLoading}
+              />
             )}
           </div>
         </form>
