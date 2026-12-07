@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import type z from "zod";
 
-import { useCreateBarber, useUpdateBarber } from "@/api/hooks/barber";
+import { useCreateBarber, useUpdateBarber } from "@/api/hooks/dashboard";
 import { createBarberSchema } from "@/forms/schemas/barber";
 import type { Barber } from "@/types/barber";
 

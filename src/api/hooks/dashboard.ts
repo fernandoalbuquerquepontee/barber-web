@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type z from "zod";
 
 import type { UpsertServiceDialog } from "@/components/upsert-service-dialog";
+import type { createBarberSchema } from "@/forms/schemas/barber";
 import { protectedApi } from "@/lib/axios";
 import type { Appointment } from "@/types/appointment";
 import type { TeamPerformance } from "@/types/dashboard";
@@ -20,6 +21,8 @@ export type DaySchedule = {
   isClosed: boolean;
 };
 
+type CreateBarberInput = z.infer<typeof createBarberSchema>;
+type UpdateBarberInput = z.infer<typeof createBarberSchema> & { id: string };
 type UpdateServiceInput = z.infer<typeof UpsertServiceDialog> & { id: string };
 
 export const useGetMetrics = () => {
@@ -185,6 +188,51 @@ export const useDeleteService = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["get-services"] });
+    },
+  });
+};
+
+export const useCreateBarber = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationKey: ["create-barber"],
+    mutationFn: async (data: CreateBarberInput) => {
+      const response = await protectedApi.post("/dashboard", data);
+
+      return response.data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["barbers"] });
+    },
+  });
+};
+
+export const useDeleteBarber = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationKey: ["delete-barber"],
+    mutationFn: async (userId: string | undefined) => {
+      const response = await protectedApi.delete(`/dashboard/${userId}`);
+
+      return response.data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["barbers"] });
+    },
+  });
+};
+
+export const useUpdateBarber = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationKey: ["update-barber"],
+    mutationFn: async ({ id, ...data }: UpdateBarberInput) => {
+      const response = await protectedApi.patch(`/dashboard/${id}`, data);
+
+      return response.data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["barbers"] });
     },
   });
 };

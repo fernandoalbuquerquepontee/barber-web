@@ -1,7 +1,8 @@
 import { Loader2, Pencil, Phone, Trash2, Trash2Icon } from "lucide-react";
 import { useState } from "react";
 
-import { useDeleteBarber, useGetAvailableBarbers } from "@/api/hooks/barber";
+import { useGetAvailableBarbers } from "@/api/hooks/barber";
+import { useDeleteBarber } from "@/api/hooks/dashboard";
 import { AddBarberButton } from "@/components/add-barber-button";
 import {
   AlertDialog,
