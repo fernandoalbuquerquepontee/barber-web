@@ -14,7 +14,7 @@ export interface OurBarberCardProps {
 export function OurBarberCard({ barber }: OurBarberCardProps) {
   return (
     <Card className="w-full">
-      <CardContent className="flex flex-col items-center space-y-4 py-4">
+      <CardContent className="flex flex-col space-y-4">
         <div className="flex items-center gap-4">
           <img
             src={barber.avatarUrl}
@@ -38,13 +38,13 @@ export function OurBarberCard({ barber }: OurBarberCardProps) {
 
         <div className="flex w-full items-center justify-between">
           <div className="flex items-center gap-2">
-            <Calendar size={12} />
+            <Calendar size={14} />
             <p className="text-muted-foreground text-xs font-medium">
               Disponível hoje
             </p>
           </div>
-          <Button className="text-xs font-medium" variant="secondary">
-            Agendar <ArrowRight className="text-xs" />
+          <Button className="text-xs font-medium" size="lg">
+            Agendar Horário <ArrowRight className="text-xs" />
           </Button>
         </div>
       </CardContent>
