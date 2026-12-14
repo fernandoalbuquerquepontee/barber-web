@@ -10,13 +10,13 @@ import { BrowserRouter, Outlet, Route, Routes } from "react-router-dom"; // Adic
 import { AppSidebar } from "./components/app-sidebar";
 import { SidebarInset, SidebarProvider } from "./components/ui/sidebar";
 import { Toaster } from "./components/ui/toast";
-import { FloatingWhatsApp } from "./components/whatsapp-floating-icon";
+// import { FloatingWhatsApp } from "./components/whatsapp-floating-icon";
 import { AppointmentPage } from "./pages/appointment";
 import { AppointmentHistoryPage } from "./pages/appointment-history";
 import { AppointmentsDashboard } from "./pages/appointments-dashboard";
-import { BarbersPage } from "./pages/barbers";
 import { BarbersDashboard } from "./pages/barbers-dashboard";
 import { DashboardPage } from "./pages/dashboard";
+import { HomePage } from "./pages/home";
 import { ServicesDashboard } from "./pages/services-dashboard";
 import { ThemeProvider } from "./providers/theme-provider";
 
@@ -41,7 +41,7 @@ createRoot(document.getElementById("root")!).render(
           <ReactQueryDevtools initialIsOpen={false} />
           <BrowserRouter>
             <Routes>
-              <Route path="/" element={<BarbersPage />} />
+              <Route path="/" element={<HomePage />} />
               <Route path="/appointment" element={<AppointmentPage />} />
               <Route path="/history" element={<AppointmentHistoryPage />} />
 
@@ -55,7 +55,6 @@ createRoot(document.getElementById("root")!).render(
                 <Route path="services" element={<ServicesDashboard />} />
               </Route>
             </Routes>
-            <FloatingWhatsApp />
             <Toaster />
           </BrowserRouter>
         </QueryClientProvider>
