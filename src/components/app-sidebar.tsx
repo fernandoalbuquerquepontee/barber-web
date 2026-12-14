@@ -62,7 +62,7 @@ export function AppSidebar() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
-  const { setTheme, the } = useTheme();
+  const { setTheme } = useTheme();
 
   const handleSignOut = async () => {
     await authClient.signOut();
