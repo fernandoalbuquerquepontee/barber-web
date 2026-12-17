@@ -7,6 +7,14 @@ import { AppointmentCard } from "@/components/appointment-card";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Button } from "@/components/ui/button";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import { useSession } from "@/lib/auth-client";
 
 export function AppointmentHistoryPage() {
@@ -32,6 +40,12 @@ export function AppointmentHistoryPage() {
 
   const canceledAppointments =
     appointmentsHistory?.filter((a) => a.status === "CANCELLED") || [];
+
+  const hasNoAppointments =
+    pendingAppointments.length === 0 &&
+    confirmedAppointments.length === 0 &&
+    completedAppointments.length === 0 &&
+    canceledAppointments.length === 0;
 
   return (
     <div className="container mx-auto flex min-h-screen flex-col">
@@ -61,6 +75,27 @@ export function AppointmentHistoryPage() {
         </div>
 
         <div className="flex flex-col gap-10">
+          {hasNoAppointments && (
+            <Empty>
+              <EmptyHeader>
+                <EmptyMedia variant="icon">
+                  <Calendar />
+                </EmptyMedia>
+                <EmptyTitle>Nenhuma reserva encontrada</EmptyTitle>
+                <EmptyDescription>
+                  Você ainda não possui agendamentos registrados.
+                </EmptyDescription>
+              </EmptyHeader>
+              <EmptyContent className="flex-row justify-center">
+                <Link to="/appointment">
+                  <Button className="flex items-center gap-2">
+                    <Plus size={16} /> Fazer primeiro agendamento
+                  </Button>
+                </Link>
+              </EmptyContent>
+            </Empty>
+          )}
+
           {pendingAppointments.length > 0 && (
             <div className="space-y-4">
               <h2 className="text-muted-foreground text-xs font-semibold uppercase">
